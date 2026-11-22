@@ -60,6 +60,8 @@ curl -s "https://api.wavespeed.ai/api/v3/predictions/<prediction_id>/result" \
 
 **[→ Get your Seedream 5 API key](https://wavespeed.ai/seedream-5-api?utm_source=github&utm_medium=readme&utm_campaign=awesome-seedream-api)** · pay-as-you-go, live pricing on each model page.
 
+**Python wrapper:** [seedream-5.5-api](https://github.com/WaveSpeedAI/seedream-5.5-api) — one typed function per Seedream 5.5 endpoint, built on the official SDK.
+
 ---
 
 ## Model Variants
