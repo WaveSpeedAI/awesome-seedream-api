@@ -1,15 +1,15 @@
 # Awesome Seedream API 🖼️ — Prompts, Variants & One-Call Image Generation
 
-> The most complete open guide to **ByteDance Seedream — the state-of-the-art AI image model (Seedream 4 · 4.5 · 5.0)** — a community prompt library and a single API to run every variant.
+> The most complete open guide to **ByteDance Seedream — the state-of-the-art AI image model (Seedream 5.5 · 5.0 · 4.5 · 4)** — a community prompt library and a single API to run every variant.
 
 <p align="center">
-  <a href="https://wavespeed.ai/seedream-5-api?utm_source=github&utm_medium=readme&utm_campaign=awesome-seedream-api"><img src="https://img.shields.io/badge/▶_Run_Seedream_5-Get_API_Key-00E5FF?style=for-the-badge&labelColor=0B0B0F" alt="Run Seedream 5"></a>
-  <a href="https://wavespeed.ai/seedream-4-5-api?utm_source=github&utm_medium=readme&utm_campaign=awesome-seedream-api"><img src="https://img.shields.io/badge/Seedream_4.5-Try_Now-7C3AED?style=for-the-badge&labelColor=0B0B0F" alt="Seedream 4.5"></a>
+  <a href="https://wavespeed.ai/seedream-5-5-api?utm_source=github&utm_medium=readme&utm_campaign=awesome-seedream-api"><img src="https://img.shields.io/badge/▶_Run_Seedream_5.5-Get_API_Key-00E5FF?style=for-the-badge&labelColor=0B0B0F" alt="Run Seedream 5.5"></a>
+  <a href="https://wavespeed.ai/seedream-5-api?utm_source=github&utm_medium=readme&utm_campaign=awesome-seedream-api"><img src="https://img.shields.io/badge/Seedream_5.0-Try_Now-7C3AED?style=for-the-badge&labelColor=0B0B0F" alt="Seedream 5.0"></a>
 </p>
 
 <p align="center">
   <b>🌊 Powered by <a href="https://wavespeed.ai?utm_source=github&utm_medium=readme&utm_campaign=awesome-seedream-api">WaveSpeedAI</a> — serverless Seedream API, pay-as-you-go, zero cold starts.</b><br>
-  <a href="https://wavespeed.ai/seedream-5-api?utm_source=github&utm_medium=readme&utm_campaign=awesome-seedream-api"><b>→ Get a Seedream 5 API key</b></a> &nbsp;·&nbsp; <a href="https://wavespeed.ai/seedream-4-5-api?utm_source=github&utm_medium=readme&utm_campaign=awesome-seedream-api"><b>→ Try Seedream 4.5</b></a>
+  <a href="https://wavespeed.ai/seedream-5-5-api?utm_source=github&utm_medium=readme&utm_campaign=awesome-seedream-api"><b>→ Get a Seedream 5.5 API key</b></a> &nbsp;·&nbsp; <a href="https://wavespeed.ai/seedream-5-api?utm_source=github&utm_medium=readme&utm_campaign=awesome-seedream-api"><b>→ Try Seedream 5.0</b></a>
 </p>
 
 <p align="center">
@@ -21,7 +21,7 @@
 > **Generate right now**
 > ```bash
 > npm i -g @wavespeed/cli && wavespeed login
-> wavespeed run bytedance/seedream-v5.0-pro -p "your prompt"
+> wavespeed run bytedance/seedream-v5.5 -p "your prompt"
 > ```
 > No GPU, no cold start — the same endpoint powers every prompt below.
 
@@ -39,7 +39,7 @@
 
 ## What is Seedream?
 
-**Seedream** is ByteDance's frontier text-to-image and image-editing model, known for photoreal detail, accurate text rendering, and strong instruction-following edits. WaveSpeed serves **Seedream 5.0** (pro / lite), 4.5, and 4 — text-to-image, edit, sequential, and layer-decomposition.
+**Seedream** is ByteDance's frontier text-to-image and image-editing model, known for photoreal detail, accurate text rendering, and strong instruction-following edits. WaveSpeedAI serves **Seedream 5.5** (text-to-image, edit with up to 10 reference images, layer decomposition, native transparent backgrounds), Seedream 5.0 (pro / lite), 4.5 and 4.
 
 ---
 
@@ -48,9 +48,9 @@
 One endpoint, submit + poll. Swap the model path for any variant below.
 
 ```bash
-curl -s -X POST "https://api.wavespeed.ai/api/v3/bytedance/seedream-v5.0-pro" \
+curl -s -X POST "https://api.wavespeed.ai/api/v3/bytedance/seedream-v5.5" \
   -H "Authorization: Bearer $WAVESPEED_API_KEY" -H "Content-Type: application/json" \
-  -d '{"prompt": "A photoreal portrait of an astronaut, dramatic rim light, ultra-detailed", "aspect_ratio": "1:1"}'
+  -d '{"prompt": "A photoreal portrait of an astronaut, dramatic rim light, ultra-detailed", "aspect_ratio": "16:9"}'
 # → {"data": {"id": "<prediction_id>"}}
 
 curl -s "https://api.wavespeed.ai/api/v3/predictions/<prediction_id>/result" \
@@ -58,7 +58,7 @@ curl -s "https://api.wavespeed.ai/api/v3/predictions/<prediction_id>/result" \
 # → status: completed → outputs: ["<url>"]
 ```
 
-**[→ Get your Seedream 5 API key](https://wavespeed.ai/seedream-5-api?utm_source=github&utm_medium=readme&utm_campaign=awesome-seedream-api)** · pay-as-you-go, live pricing on each model page.
+**[→ Get your Seedream 5.5 API key](https://wavespeed.ai/seedream-5-5-api?utm_source=github&utm_medium=readme&utm_campaign=awesome-seedream-api)** · pay-as-you-go, live pricing on each model page.
 
 **Python wrapper:** [seedream-5.5-api](https://github.com/WaveSpeedAI/seedream-5.5-api) — one typed function per Seedream 5.5 endpoint, built on the official SDK.
 
@@ -68,13 +68,16 @@ curl -s "https://api.wavespeed.ai/api/v3/predictions/<prediction_id>/result" \
 
 All variants open in-browser with a copy-paste API snippet.
 
-### Seedream 5.0 — flagship &nbsp;[▶ API](https://wavespeed.ai/seedream-5-api)
-[v5.0-pro](https://wavespeed.ai/models/bytedance/seedream-v5.0-pro) · [v5.0-pro edit](https://wavespeed.ai/models/bytedance/seedream-v5.0-pro/edit) · [v5.0-lite](https://wavespeed.ai/models/bytedance/seedream-v5.0-lite) · [layer-decomposition](https://wavespeed.ai/models/bytedance/seedream-v5.0-pro/layer-decomposition)
+### Seedream 5.5 — flagship &nbsp;[▶ API](https://wavespeed.ai/seedream-5-5-api?utm_source=github&utm_medium=readme&utm_campaign=awesome-seedream-api)
+[text-to-image](https://wavespeed.ai/models/bytedance/seedream-v5.5?utm_source=github&utm_medium=readme&utm_campaign=awesome-seedream-api) · [edit](https://wavespeed.ai/models/bytedance/seedream-v5.5/edit?utm_source=github&utm_medium=readme&utm_campaign=awesome-seedream-api) · [layer-decomposition](https://wavespeed.ai/models/bytedance/seedream-v5.5/layer-decomposition?utm_source=github&utm_medium=readme&utm_campaign=awesome-seedream-api)
 
-### Seedream 4 / 4.5 &nbsp;[▶ API](https://wavespeed.ai/seedream-4-5-api)
-[v4.5](https://wavespeed.ai/models/bytedance/seedream-v4.5) · [v4.5 edit](https://wavespeed.ai/models/bytedance/seedream-v4.5/edit) · [v4](https://wavespeed.ai/models/bytedance/seedream-v4) · [v4 edit](https://wavespeed.ai/models/bytedance/seedream-v4/edit)
+### Seedream 5.0 &nbsp;[▶ API](https://wavespeed.ai/seedream-5-api?utm_source=github&utm_medium=readme&utm_campaign=awesome-seedream-api)
+[v5.0-pro](https://wavespeed.ai/models/bytedance/seedream-v5.0-pro?utm_source=github&utm_medium=readme&utm_campaign=awesome-seedream-api) · [v5.0-pro edit](https://wavespeed.ai/models/bytedance/seedream-v5.0-pro/edit?utm_source=github&utm_medium=readme&utm_campaign=awesome-seedream-api) · [v5.0-lite](https://wavespeed.ai/models/bytedance/seedream-v5.0-lite?utm_source=github&utm_medium=readme&utm_campaign=awesome-seedream-api) · [layer-decomposition](https://wavespeed.ai/models/bytedance/seedream-v5.0-pro/layer-decomposition?utm_source=github&utm_medium=readme&utm_campaign=awesome-seedream-api)
 
-> Full catalog: **[wavespeed.ai/seedream-5-api](https://wavespeed.ai/seedream-5-api?utm_source=github&utm_medium=readme&utm_campaign=awesome-seedream-api)**
+### Seedream 4 / 4.5 &nbsp;[▶ API](https://wavespeed.ai/seedream-4-5-api?utm_source=github&utm_medium=readme&utm_campaign=awesome-seedream-api)
+[v4.5](https://wavespeed.ai/models/bytedance/seedream-v4.5?utm_source=github&utm_medium=readme&utm_campaign=awesome-seedream-api) · [v4.5 edit](https://wavespeed.ai/models/bytedance/seedream-v4.5/edit?utm_source=github&utm_medium=readme&utm_campaign=awesome-seedream-api) · [v4](https://wavespeed.ai/models/bytedance/seedream-v4?utm_source=github&utm_medium=readme&utm_campaign=awesome-seedream-api) · [v4 edit](https://wavespeed.ai/models/bytedance/seedream-v4/edit?utm_source=github&utm_medium=readme&utm_campaign=awesome-seedream-api)
+
+> Full catalog: **[wavespeed.ai/seedream-5-5-api](https://wavespeed.ai/seedream-5-5-api?utm_source=github&utm_medium=readme&utm_campaign=awesome-seedream-api)**
 
 ---
 
