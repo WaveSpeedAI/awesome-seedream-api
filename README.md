@@ -45,7 +45,7 @@
 
 ## Run it via API
 
-One endpoint, submit + poll. Swap the model path for any variant below.
+Submit once. Replace `<prediction_id>` with the returned `data.id` and repeat only the GET request every few seconds. Read `data.outputs` on `completed` or `data.error` on `failed`. For other variants, check the required media inputs on the model page.
 
 ```bash
 curl -s -X POST "https://api.wavespeed.ai/api/v3/bytedance/seedream-v5.5" \
@@ -63,6 +63,10 @@ curl -s "https://api.wavespeed.ai/api/v3/predictions/<prediction_id>/result" \
 **Python wrapper:** [seedream-5.5-api](https://github.com/WaveSpeedAI/seedream-5.5-api) — one typed function per Seedream 5.5 endpoint, built on the official SDK.
 
 ---
+
+## Working with layers
+
+For a poster, ask for the lettering, subject and background separately. Set `max_images` explicitly because it counts the base and determines the billed image count. The [Python example](https://github.com/WaveSpeedAI/seedream-5.5-api/blob/main/examples/layer_decomposition.py) requests four and prints every URL. Layers are transparent PNGs even when the base is JPEG.
 
 ## Model Variants
 
@@ -278,6 +282,9 @@ Part of the WaveSpeedAI **Awesome Model** series — one guide per frontier mode
 - 🖼️ [awesome-seedream-api](https://github.com/WaveSpeedAI/awesome-seedream-api) — ByteDance Seedream image *(this repo)*
 - 🎨 [awesome-gpt-image-api](https://github.com/WaveSpeedAI/awesome-gpt-image-api) — OpenAI GPT Image
 - 🍌 [awesome-nano-banana-api](https://github.com/WaveSpeedAI/awesome-nano-banana-api) — Google Nano Banana image
+- [awesome-happywan-api](https://github.com/WaveSpeedAI/awesome-happywan-api) — Alibaba HappyWan and Prime video
+- [awesome-muse-image-api](https://github.com/WaveSpeedAI/awesome-muse-image-api) — Meta Muse Image 2 generation and editing
+- [awesome-magi-api](https://github.com/WaveSpeedAI/awesome-magi-api) — Sand AI MAGI-2 video
 
 ---
 
